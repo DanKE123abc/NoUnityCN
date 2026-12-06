@@ -92,6 +92,7 @@ const dictionaries: Record<Locale, Record<string, string>> = {
     // unityHub
     "unityHub.title": "Unity Hub 下载",
     "unityHub.subtitle": "选择适合您系统的安装包格式",
+    "unityHub.version": "最新版本",
     "unityHub.license": "了解更多关于 许可协议 的信息",
 
     // download
@@ -232,6 +233,7 @@ const dictionaries: Record<Locale, Record<string, string>> = {
 
     "unityHub.title": "Download Unity Hub",
     "unityHub.subtitle": "Choose the installer format for your system",
+    "unityHub.version": "Latest version",
     "unityHub.license": "Learn more about the License Agreement",
 
     "download.preparing": "Preparing download:",

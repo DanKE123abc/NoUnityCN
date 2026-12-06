@@ -1,6 +1,7 @@
 "use client";
 
 import { Download, ExternalLink } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 
 const UnityLogo = () => (
@@ -51,6 +52,29 @@ const PlatformIcon = ({ platform }: { platform: string }) => {
 
 export default function UnityHubPage() {
   const { t } = useI18n();
+  const [latestVersion, setLatestVersion] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch("https://api.github.com/repos/DanKE123abc/NoUnityCN/releases/latest", {
+      headers: { Accept: "application/vnd.github+json" },
+    })
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error("Unable to load release"))))
+      .then((release: { tag_name?: unknown }) => {
+        if (!cancelled && typeof release.tag_name === "string") {
+          setLatestVersion(release.tag_name.replace(/^v/, ""));
+        }
+      })
+      .catch(() => {
+        // The download links remain usable if GitHub's API is unavailable.
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#1a1a2e] text-white">
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -64,6 +88,19 @@ export default function UnityHubPage() {
           <p className="text-gray-400 text-lg mb-2">
             {t('unityHub.subtitle')}
           </p>
+          {latestVersion && (
+            <p className="text-gray-300 text-sm mb-2">
+              {t('unityHub.version')}{" "}
+              <a
+                href="https://github.com/DanKE123abc/NoUnityCN/releases/latest"
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-white underline-offset-4 hover:underline"
+              >
+                v{latestVersion}
+              </a>
+            </p>
+          )}
           <p className="text-gray-500 text-sm">
             {t('unityHub.license')}
           </p>
